@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post.title }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'myapp/css/post_detail.css' %}">
+</head>
+<body>
+    <a href="{% url 'home' %}">← Înapoi la homepage</a>
+
+    <h1>{{ post.title }}</h1>
+    <p><strong>Posted on:</strong> {{ post.post_date }}</p>
+
+    <img src="{{ post.image.url }}" alt="{{ post.title }}" style="max-width: 600px; display: block;">
+
+    <p>{{ post.paragraph }}</p>
+
+    <hr>
+
+    <p><strong>Detalii extinse:</strong></p>
+    <p>{{ post.more_details_for_the_dedicated_page }}</p>
+</body>
+</html>

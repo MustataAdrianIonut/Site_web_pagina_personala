@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="id1">Adrian's - Blog</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'myapp/css/index.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/index_BackToTop.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/index_SearchPosts.css' %}">
+    <script src="{% static 'myapp/js/index_BackToTop.js' %}"></script>
+    <script src="{% static 'myapp/js/index_SearchPosts.js' %}"></script>
+</head>
+<body>
+    <button onclick="scrollToTop()" id="scrollToTopBtn" title="Go to top">Back to Top</button>
+    <h1 id="h1">Welcome to Adrian's - Blog</h1>
+
+    <div class="highlight">
+        <a href="{% url 'home' %}" class="class1"><h3>Home</h3></a>
+        <a href="{% url 'about' %}" class="class1"><h3>About</h3></a>
+        <a href="{% url 'form' %}" class="class1"><h3>Form</h3></a>
+        <a href="{% url 'gallery' %}"><h3>Gallery</h3></a>
+    </div>
+
+    <div id="searchContainer">
+        <input type="text" id="searchInput" placeholder="Search...">
+        <button id="searchButton" onclick="searchPosts()">Search</button>
+    </div>
+
+    <h1>Eating the Right Way</h1>
+    <p><b>By Adrian, Posted on 01.03.2025</b></p>
+    <img src="{% static 'myapp/images/post1.jpg' %}" alt="Arnold">
+
+    <article class="blog-post">
+        <h2 class="post-title">Eating Healthy for Fitness</h2>
+
+        <p>When it comes to fitness, your diet is just as important as your workouts. Eating the right foods gives you energy, supports muscle growth, and helps you stay in shape.</p>
+
+        <h3>Why Nutrition Matters</h3>
+        <p>A well-balanced diet can:</p>
+        <ul>
+            <li>Boost energy levels for better workouts</li>
+            <li>Support muscle recovery and growth</li>
+            <li>Reduce inflammation and speed up recovery</li>
+            <li>Help maintain a healthy weight and body composition</li>
+        </ul>
+
+        <h3>The Best Foods for Fitness</h3>
+
+        <h4>1. Lean Proteins - Build & Repair Muscle</h4>
+        <p>Protein is essential for muscle repair and keeps you feeling full.</p>
+        <p><strong>Best sources:</strong> Chicken breast, lean beef, fish, eggs, Greek yogurt, lentils, and tofu.</p>
+
+        <h4>2. Healthy Carbs - Fuel Your Workouts</h4>
+        <p>Carbohydrates provide long-lasting energy for training.</p>
+        <p><strong>Best sources:</strong> Brown rice, quinoa, oats, whole grain bread, sweet potatoes, and fruits.</p>
+
+        <h4>3. Healthy Fats - Essential for Hormones & Recovery</h4>
+        <p>Fats support hormone production, brain function, and heart health.</p>
+        <p><strong>Best sources:</strong> Avocados, nuts, seeds, olive oil, and fatty fish.</p>
+
+        <h4>4. Hydration - The Underrated Key to Fitness</h4>
+        <p>Staying hydrated is essential for muscle function and recovery.</p>
+        <p><strong>Tip:</strong> Drink at least 2.5 to 3.5 liters of water daily.</p>
+
+        <h3>Sample Healthy Meal Plan</h3>
+        <ul>
+            <li><strong>Breakfast:</strong> Oatmeal with banana, almonds, and protein powder</li>
+            <li><strong>Snack:</strong> Greek yogurt with berries and chia seeds</li>
+            <li><strong>Lunch:</strong> Grilled chicken, quinoa, and steamed broccoli</li>
+            <li><strong>Snack:</strong> A handful of almonds + a protein smoothie</li>
+            <li><strong>Dinner:</strong> Baked salmon with roasted sweet potatoes and asparagus</li>
+            <li><strong>Post-Workout:</strong> Protein shake + whole wheat toast with peanut butter</li>
+        </ul>
+
+        <h3>Final Tips for Staying Fit</h3>
+        <p>To get the best results, focus on:</p>
+        <ul>
+            <li>Eating whole, unprocessed foods</li>
+            <li>Prioritizing protein and fiber in meals</li>
+            <li>Avoiding sugary drinks and junk food</li>
+            <li>Timing your meals around workouts for maximum performance</li>
+            <li>Staying consistent - fitness is a long-term commitment</li>
+        </ul>
+
+        <p>What's your favorite healthy meal?</p>
+    </article>
+    {% for post in posts %}
+    <article class="blog-post">
+        <h2 class="post-title">{{ post.title }}</h2>
+        <p><b>Posted on {{ post.post_date }}</b></p>
+        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+        <p>{{ post.paragraph }}</p>
+        <a href="{% url 'post_detail' post.id %}">Vezi detalii</a>
+    </article>
+    {% endfor %}
+
+   <h2>Recenzii utilizatori</h2>
+    <a href="{% url 'submit_review' %}">Trimite o recenzie</a>
+    {% for review in reviews %}
+    <div class="review">
+        <p><strong>{{ review.email }}</strong> ({{ review.date }})</p>
+        <p>Rating: {{ review.rating }}</p>
+        <p>{{ review.comment }}</p>
+        <a href="{% url 'update_review' review.id %}">Update</a> |
+        <a href="{% url 'delete_review' review.id %}">Delete</a>
+    </div>
+    {% empty %}
+    <p>Nu există recenzii încă.</p>
+    {% endfor %}
+
+    <div id="animation"><h1 id="animation-text"><strong>RGB animation</strong></h1></div>
+<footer id="footer1"><h1>this is a footer</h1></footer>
+</body>
+</html>

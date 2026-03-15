@@ -1,0 +1,229 @@
+/* Dark Style */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212; 
+    color: #e0e0e0; 
+}
+
+#h1 {
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    text-align: center;
+    text-decoration: none;
+    background: linear-gradient(135deg, #333, #111); 
+    padding: 20px;
+    margin: 0;
+    border-bottom: 2px solid #444;
+    animation: myanimation 3s ease-in-out 1;
+}
+
+.highlight {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    background: #1e1e1e;
+    padding: 15px;
+    border-bottom: 2px solid #444;
+}
+
+.highlight a {
+    text-decoration: none;
+    color: #0dcaf0; 
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+
+.highlight a:hover {
+    color: #00c4ff; 
+}
+
+h1 {
+    text-align: center;
+    color: #f8f8f8;
+    font-size: 26px;
+}
+
+p {
+    font-size: 16px;
+    color: #b0b0b0;
+    padding: 10px;
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    margin: 10px auto;
+    width: 70%;
+    border-radius: 10px;
+    border: 2px solid #444;
+}
+
+footer {
+    background-color: #222;
+    color: #bbb;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    border-top: 2px solid #444;
+}
+
+p::first-letter {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #717171;
+}
+.blog-post p,
+.blog-post h2,
+.blog-post h3,
+.blog-post h4,
+.blog-post ul,
+.blog-post li {
+    opacity: 0;
+    transform: translateY(50px);
+    animation: slideUp 0.8s ease-in-out forwards;
+}
+.blog-post h2 { animation-delay: 0.2s; }
+.blog-post p:nth-of-type(1) { animation-delay: 0.4s; }
+.blog-post h3 { animation-delay: 0.6s; }
+.blog-post p:nth-of-type(2) { animation-delay: 0.8s; }
+.blog-post ul { animation-delay: 1s; }
+.blog-post h4 { animation-delay: 1.2s; }
+.blog-post p:nth-of-type(3) { animation-delay: 1.4s; }
+.blog-post p:nth-of-type(4) { animation-delay: 1.6s; }
+.blog-post p:nth-of-type(5) { animation-delay: 1.8s; }
+.blog-post p:nth-of-type(6) { animation-delay: 2s; }
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes myanimation {
+    from {
+        margin-left: 100%;
+        opacity: 0;
+    }
+    to {
+        margin-left: 0%;
+        opacity: 1;
+    }
+}
+
+input, textarea, select {
+    background-color: #222;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 10px;
+    margin: 10px 0;
+    width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #0dcaf0;
+    outline: none;
+}
+
+button {
+    background: #0dcaf0;
+    color: black;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #00c4ff;
+}
+@keyframes animation1{
+    0%{opacity: 100%;}
+    50%{opacity:0%};
+    100%{opacity: 100%;}
+}
+@media screen and (max-width: 1024px) {
+    #footer1{
+        animation:animation1;
+        animation-duration: 2s;
+        animation-delay: 0s;
+        animation-iteration-count: 1;
+        background-color: rgb(7, 16, 16);
+    }    
+}
+@media screen and (max-width: 768px) {
+    #footer1{
+        animation:animation1;
+        animation-duration: 2s;
+        animation-delay: 0s;
+        animation-iteration-count: 1;
+        background-color: rgb(104, 111, 111);
+    }    
+}
+@media screen and (max-width: 480px) {
+    #footer1{
+        animation:animation1;
+        animation-duration: 2s;
+        animation-delay: 0s;
+        animation-iteration-count: 1;
+        background-color: rgb(242, 246, 246);
+    }    
+}
+.class1 a:visited{
+    color:purple
+}
+.class1 a:hover{
+    color:rgb(238, 159, 238)
+}
+@keyframes animation2{
+    0%{background-color:black}
+    10%{background-color: red;}
+    20%{background-color:yellow}
+    30%{background-color: blue;}
+    40%{background-color:green}
+    50%{background-color:darkslategrey;}
+    60%{background-color:maroon;}
+    70%{background-color:darkkhaki;}
+    80%{background-color:black;}
+    90%{background-color:white;}
+    100%{background-color:darkorange;}
+}
+#animation{
+    animation:animation2;
+    animation-duration: 7s;
+    animation-iteration-count: infinite;
+    animation-play-state: running;
+    animation-delay: 0s;
+    width: auto;
+    height: 100px;
+}
+
+@keyframes animation-for-text{
+    0%{transform: scale(1);}
+    50%{transform: scale(1.5);}
+    100%{transform: scale(1);}
+}
+#animation-text{
+    text-align: center;
+    border-top: 10%;
+    animation:animation-for-text;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+    animation-play-state: running;
+    animation-delay: 0s;
+}
+.review {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 10px 0;
+    background: #f8f8f8;
+    border-radius: 4px;
+}

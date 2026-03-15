@@ -1,0 +1,18 @@
+#scrollToTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 99;
+    font-size: 18px;
+    border: none;
+    outline: none;
+    background-color: yellow;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+    border-radius:50%
+}
+#scrollToTopBtn:hover {
+    background-color: black;
+}

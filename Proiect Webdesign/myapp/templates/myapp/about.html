@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'myapp/css/about.css' %}">
+    <title>Adrian - About</title>
+</head>
+<body>
+    <h1>About me</h1>
+    <a href="{% url 'home' %}"><h3>Home</h3></a>
+    <a href="{% url 'gallery' %}"><h3>Gallery</h3></a>
+    <a href="{% url 'form' %}"><h3>Form</h3></a>
+    <a href="{% url 'chatbot' %}"><h3>Chatbot</h3></a>
+
+    <nav>
+        <img src="{% static 'myapp/images/Adrian.jpeg' %}" alt="Adrian">
+        <p><b><h3>About me</h3></b></p>
+        <p>I'm 20 years old, I'm from Drobeta Turnu Severin and currently a student at Universitatea de Vest din Timisoara.</p>
+        <p>I was born in the second of March, 2005.</p>
+        <br>
+        <p><b><h3>My hobbies/interests are:</h3></b></p>
+        <br>
+        <u><h4>Cooking:</h4></u>
+        <p>Ever since I got into fitness I've had a knack for cooking a variety of delicious healthy meals, and seeing as I'm a big food enjoyer, this fits perfectly into my repertoire.</p>
+        <u><h4>Sports:</h4></u>
+        <p>I've been practicing sports since I was little, but lately the gym has been my passion, and I wish to practice some martial art in the future</p>
+        <u><h4>Video games:</h4></u>
+        <p>These days video games have taken over the entertainment industry, and I'm no less than an avid enjoyer, though I find myself playing less and less</p>
+    </nav>
+
+    <table style="width:100%;border:1px solid black;">
+        <tr>
+            <th>Professional Experience</th>
+            <th>Education</th>
+        </tr>
+        <tr>
+            <td><i><strong>None yet</strong></i></td>
+            <td><i><strong>Bachelor's degree</strong></i> <b>- Universitatea de Vest din Timisoara, 2024-2027</b><br>
+                <i><strong>High-school diploma</strong></i> <b>- Liceul National Traian Drobeta Turnu Severin, 2020-2024</b>
+            </td>
+        </tr>
+        <tr>
+            <th>Capabilities</th>
+            <th>Projects</th>
+        </tr>
+        <tr>
+            <td><i><strong>Microsoft Office, PowerPoint, Word, Excel </strong></i><br>
+                <i><strong>Communication, careful listening, emotional intelligence</strong></i><br>
+                <i><strong>Working under pressure, good time management</strong></i>
+            </td>
+            <td><i><strong>None yet</strong></i></td>
+        </tr>
+    </table>
+</body>
+</html>

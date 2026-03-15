@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ștergere recenzie</title>
+</head>
+<body>
+    <h1>Confirmă ștergerea recenziei</h1>
+    <p>Ești sigur că vrei să ștergi recenzia de la <strong>{{ review.email }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmă ștergerea</button>
+        <a href="{% url 'home' %}">Anulează</a>
+    </form>
+</body>
+</html>

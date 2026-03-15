@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scrie o recenzie</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'myapp/css/form.css' %}">
+</head>
+<body>
+    <h1>Lasă o recenzie</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Trimite</button>
+    </form>
+    <a href="{% url 'home' %}">Înapoi la Home</a>
+</body>
+</html>

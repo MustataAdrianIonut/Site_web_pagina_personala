@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Gallery</title>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/gallery.css' %}">
+<script src="{% static 'myapp/js/gallery.js' %}"></script>
+</head>
+<body>
+<div class="slider">
+<div class="slides">
+    <img src="{% static 'images/sky1.jpg' %}" alt="sky 1">
+    <img src="{% static 'images/sky2.jpg' %}" alt="sky 2">
+    <img src="{% static 'images/sky3.jpg' %}" alt="sky 3">
+</div>
+<button class="prev" onclick="prevSlide()">&#10094;</button>
+<button class="next" onclick="nextSlide()">&#10095;</button>
+</div>
+</body>
+</html>

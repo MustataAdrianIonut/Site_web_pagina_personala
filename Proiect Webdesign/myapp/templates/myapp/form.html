@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'myapp/css/form.css' %}">
+    <script src="{% static 'myapp/js/form.js' %}"></script>
+</head>
+<body>
+    <header><b><h1>Formular</h1></b></header>
+<form action="{% url 'submit_review' %}" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+    {% csrf_token %}
+    <p>
+        <label>
+            Salutations
+            <select name = "Skin">
+                <option>Choose</option>
+                <option>Hi</option>
+                <option>Salut</option>
+                <option>etc</option>
+            </select>
+        </label>
+    </p>
+<p>Gender:
+        <label><input type="radio" name="gender" value="male" />Male</label>
+        <label><input type="radio" name="gender" value="female" />Female</label>
+        <label><input type="radio" name="gender" value="female" />Other</label>
+</p>
+<p><label>First name:<input name="firstName" id="firstName"/></label></p>
+<p><label>Last name:<input name="lastName"/></label></p>
+
+<p><label>Email:<input type="email" name="email" id="email"/></label></p>
+<p><label>Date of Birth:<input type="date" name="birthDate"></label></p>
+<p><label>Address: <textarea name="address" cols="30" rows="3"> </textarea>
+</label></p>
+
+
+<p>
+    <label>
+        Choose a country:
+        <select name ="country">
+            <option>None</option>
+            <option>Romania</option>
+            <option>Anywhere in the balkans</option>
+            <option>It doesn't matter</option>
+        </select>
+    </label>
+</p>
+
+<p>
+    <label>
+        Interests<br>
+        <input type="checkbox" id="box_to_check" name="boxchecker" value="boxvaluable">
+        <label for="box_to_check">Select</label><br>
+        <input type="checkbox" id="m" name="boxchecker" value="boxvaluable">
+        <label for="m">Sports</label><br>
+        <input type="checkbox" id="n" name="boxchecker" value="boxvaluable">
+        <label for="n">Music</label><br>
+        <input type="checkbox" id="p" name="boxchecker" value="boxvaluable">
+        <label for="p">HTML&CSS</label><br>
+        <input type="checkbox" id="z" name="boxchecker" value="boxvaluable">
+        <label for="z">Other</label><br>
+    </label>
+</p>
+<p>
+    <label>
+        Profile picture
+        <input type="file" id="file" name="file">
+    </label>
+</p>
+<p>
+    <label>
+        Upload CV (PDF only)
+        <input type="file" id="file" name="file">
+    </label>
+</p>
+<p>
+    <label>
+        Communication preferences:<br>
+        <input type="checkbox" id="box_to_check" name="boxchecker" value="boxvaluable">
+        <label for="box_to_check">Email</label><br>
+        <input type="checkbox" id="m" name="boxchecker" value="boxvaluable">
+        <label for="m">SMS</label><br>
+    </label>
+</p>
+<p><button type="submit">Submit</button></p>
+</form>
+</body>
